@@ -93,7 +93,7 @@ fun ColorScreen() {
                 LightStyle.STEADY -> Player.play(ShowItem(ItemKind.COLOR, "Farba", color = color), ctx)
                 LightStyle.BLINK -> Player.play(ShowItem(ItemKind.SCENE, "Blikajúca farba", sceneId = "solid", color = color, motion = Motion.BLINK.name), ctx)
                 LightStyle.BREATHE -> Player.play(ShowItem(ItemKind.SCENE, "Stmievajúca sa farba", sceneId = "solid", color = color, motion = Motion.BREATHE.name), ctx)
-                LightStyle.PULSE -> Player.play(ShowItem(ItemKind.EFFECT, "Dýchanie", effect = ColorEffect.BREATHE.name), ctx)
+                LightStyle.PULSE -> Player.play(ShowItem(ItemKind.SCENE, "Pulzujúca farba", sceneId = "solid_pulse", color = color), ctx)
             }
         }
     }
@@ -121,6 +121,7 @@ fun ColorScreen() {
         FlowRowCompat {
             LightStyle.entries.forEach { s -> Chip(s.title, s == style) { style = s; apply(hue, sat, false) } }
         }
+        Hint("Všetky režimy bežia priamo v reťazi – Bluetooth aj telefón potom môžeš vypnúť.")
         if (style != LightStyle.STEADY) {
             LabeledSlider("Rýchlosť", localSpeed, 0..100, { localSpeed = it; Prefs.setSpeed(it) },
                 onDone = { scope.launch { FairyManager.applySpeed() } }, suffix = " %")

@@ -24,6 +24,40 @@ object PatternScenes {
             FnScene("solid", "Plná farba", Category.PATTERN, Delivery.STILL, Motion.STILL, forString = true, usesColor = true) { f, c, _ ->
                 f.fill(c.color)
             },
+            // ---- colour effects that run inside the light (they keep going without the phone) ----
+            FnScene("solid_pulse", "Plynulé pulzovanie", Category.PATTERN, Delivery.FLIP, animStyle = AnimStyle.FADE, forString = true, usesColor = true) { f, c, i ->
+                if (i == 0) f.fill(c.color)
+            },
+            FnScene("solid_flash", "Blikanie (zap/vyp)", Category.PATTERN, Delivery.FLIP, animStyle = AnimStyle.FLIP, forString = true, usesColor = true) { f, c, i ->
+                if (i == 0) f.fill(c.color)
+            },
+            FnScene("fade_complement", "Prelínanie s doplnkovou farbou", Category.PATTERN, Delivery.FLIP, animStyle = AnimStyle.FADE, forString = true, usesColor = true) { f, c, i ->
+                f.fill(if (i == 0) c.color else Colors.hsv(Colors.hue(c.color) + 180f))
+            },
+            FnScene("fade_xmas", "Vianočné prelínanie", Category.PATTERN, Delivery.FLIP, animStyle = AnimStyle.FADE, forString = true) { f, _, i ->
+                f.fill(if (i == 0) 0xFF0000 else 0x00FF00)
+            },
+            FnScene("flip_police", "Majáky", Category.PATTERN, Delivery.FLIP, animStyle = AnimStyle.FLIP, forString = true) { f, _, i ->
+                f.fill(if (i == 0) 0xFF0000 else 0x0000FF)
+            },
+            FnScene("fade_ocean", "Oceán", Category.PATTERN, Delivery.FLIP, animStyle = AnimStyle.FADE, forString = true) { f, _, i ->
+                f.fill(if (i == 0) 0x0030FF else 0x00E0FF)
+            },
+            FnScene("fade_aurora", "Polárna žiara", Category.PATTERN, Delivery.FLIP, animStyle = AnimStyle.FADE, forString = true) { f, _, i ->
+                f.fill(if (i == 0) 0x00FF60 else 0x9000FF)
+            },
+            FnScene("fade_candle", "Sviečka", Category.PATTERN, Delivery.FLIP, animStyle = AnimStyle.FADE, forString = true) { f, _, i ->
+                f.fill(if (i == 0) 0xFF5000 else 0xFFA000)
+            },
+            FnScene("fade_heart", "Tlkot srdca", Category.PATTERN, Delivery.FLIP, animStyle = AnimStyle.FADE, forString = true) { f, _, i ->
+                if (i == 0) f.fill(0xFF0020)
+            },
+            FnScene("fade_twinkle", "Trblietanie", Category.PATTERN, Delivery.FLIP, animStyle = AnimStyle.FADE, forString = true) { f, _, i ->
+                val r = Random(7 + i)
+                for (x in 0 until f.w) for (y in 0 until f.h) {
+                    if (r.nextFloat() < 0.45f) f.set(x, y, if (r.nextFloat() < 0.3f) 0xFFFFFF else Colors.hsv(r.nextFloat() * 360f, 1f, 1f))
+                }
+            },
             FnScene("two_colors", "Dve farby striedavo", Category.PATTERN, Delivery.FLIP, forString = true, usesColor = true) { f, c, i ->
                 val other = Colors.hsv(Colors.hue(c.color) + 180f)
                 f.fill(if (i == 0) c.color else other)

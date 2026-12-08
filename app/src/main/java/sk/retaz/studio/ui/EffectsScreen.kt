@@ -40,6 +40,9 @@ import sk.retaz.studio.data.ShowItem
 import sk.retaz.studio.player.ColorEffect
 import sk.retaz.studio.player.Effects
 import sk.retaz.studio.player.Player
+import sk.retaz.studio.core.Motion
+import sk.retaz.studio.render.Colors
+import sk.retaz.studio.scenes.Scenes
 
 /** Names of the light's built-in effects that are known; the rest are numbered. */
 val PRESET_NAMES = mapOf(
@@ -47,6 +50,23 @@ val PRESET_NAMES = mapOf(
     39 to "Oslava (modrá-biela-červená)", 40 to "Červená a zlatá", 41 to "Modro-biele rozplývanie",
     46 to "Valentín", 47 to "Deň sv. Patrika", 48 to "Jarný deň", 50 to "Cukrová palička",
     54 to "Snehový deň", 56 to "Modré iskry", 57 to "Biele iskry",
+)
+
+/** Effects stored in the light: scene id, optional motion for the "solid" picture, "Title – description". */
+private val STANDALONE: List<Triple<String, Motion?, String>> = listOf(
+    Triple("solid", Motion.BREATHE, "Stmievanie – vybraná farba sa stmieva a rozsvecuje"),
+    Triple("solid_pulse", null, "– vybraná farba plynulo zhasína a rozsvecuje sa"),
+    Triple("solid", Motion.BLINK, "Blikanie – vybraná farba bliká"),
+    Triple("solid_flash", null, "– vybraná farba sa zapína a vypína"),
+    Triple("fade_complement", null, "– vybraná a opačná farba sa prelínajú"),
+    Triple("rainbow_h", null, "– dúha beží po reťazi dookola"),
+    Triple("fade_xmas", null, "– červená a zelená sa pomaly prelínajú"),
+    Triple("flip_police", null, "– striedanie červenej a modrej"),
+    Triple("fade_ocean", null, "– modrá a tyrkysová ako vlny"),
+    Triple("fade_aurora", null, "– zelená a fialová"),
+    Triple("fade_candle", null, "– teplá oranžová a žltá"),
+    Triple("fade_heart", null, "– červená pulzuje"),
+    Triple("fade_twinkle", null, "– farebné bodky sa rozsvecujú a zhasínajú"),
 )
 
 private val MUSIC_MODES = listOf(1 to "Dúhový rytmus", 2 to "Pulz", 3 to "Vlna", 4 to "Spektrum")
@@ -84,8 +104,25 @@ fun EffectsScreen() {
         LabeledSlider("Rýchlosť efektov", localSpeed, 0..100, { localSpeed = it; Prefs.setSpeed(it) },
             onDone = { scope.launch { FairyManager.applySpeed() } }, suffix = " %")
 
-        SectionTitle("Farebné efekty z telefónu")
-        Hint("Riadi ich telefón – fungujú, kým je aplikácia spustená (aj so zhasnutou obrazovkou).")
+        SectionTitle("Efekty bez telefónu")
+        Hint("Uložia sa do reťaze a bežia ďalej, aj keď vypneš Bluetooth alebo telefón.")
+        STANDALONE.forEach { (id, motion, desc) ->
+            val scene = Scenes.byId(id) ?: return@forEach
+            val active = current?.kind == ItemKind.SCENE && current?.sceneId == id && current?.motion == motion?.name
+            Card(Modifier.padding(vertical = 4.dp), onClick = {
+                Player.play(ShowItem(ItemKind.SCENE, if (motion == null) scene.title else desc.substringBefore(" –"), sceneId = id,
+                    color = Colors.hsv(Prefs.hue.value.toFloat(), Prefs.sat.value / 100f, 1f), motion = motion?.name), ctx)
+            }) {
+                Column {
+                    Text(if (motion == null) scene.title else desc.substringBefore(" –"), style = MaterialTheme.typography.titleSmall,
+                        color = if (active) Ui.Cyan else MaterialTheme.colorScheme.onSurface)
+                    Text(desc.substringAfter("– "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+
+        SectionTitle("Efekty z telefónu")
+        Hint("⚠ Riadi ich telefón – zastavia sa, keď vypneš Bluetooth alebo sa vzdiališ. Na celú noc použi efekty bez telefónu vyššie.")
         ColorEffect.entries.forEach { e ->
             val active = current?.kind == ItemKind.EFFECT && current?.effect == e.name
             Card(Modifier.padding(vertical = 4.dp), onClick = { playEffect(e) }) {

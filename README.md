@@ -15,8 +15,10 @@ Novšie verzie sa inštalujú priamo cez staršiu, nastavenia ostanú zachované
 ## Čo aplikácia vie
 
 - **Farby** – farebný kruh, sýtosť, rýchly výber, obľúbené farby, teplá/studená biela.
-  Farba môže **svietiť, blikať, stmievať sa** alebo plynule pulzovať.
-- **Efekty z telefónu** – dúha, prelínanie obľúbených farieb, náhodné farby, sviečka, tlkot srdca,
+  Farba môže **svietiť, blikať, stmievať sa** alebo plynule pulzovať – všetko beží priamo v reťazi.
+- **Efekty bez telefónu** – stmievanie, pulzovanie, blikanie, prelínanie farieb, dúha, Vianoce, majáky,
+  oceán, polárna žiara, sviečka, srdce, trblietanie. Uložia sa do reťaze a bežia aj po vypnutí Bluetooth.
+- **Efekty z telefónu** (zastavia sa po vypnutí Bluetooth) – dúha, prelínanie obľúbených farieb, náhodné farby, sviečka, tlkot srdca,
   majáky, búrka, vianočné farby, oceán, polárna žiara, disko, východ slnka (budík), usínanie,
   farba podľa času dňa, farba podľa teploty vonku, hudba cez mikrofón telefónu.
 - **Vstavané efekty reťaze** (1–130) a **hudobný režim** s mikrofónom reťaze.
