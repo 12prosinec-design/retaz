@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 108dp adaptive icon: an LED matrix showing "12:34" style dots -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#1A1F2B" android:pathData="M30,30h48a6,6 0,0 1,6 6v36a6,6 0,0 1,-6 6h-48a6,6 0,0 1,-6 -6v-36a6,6 0,0 1,6 -6z" />
+    <!-- digit 1 -->
+    <path android:fillColor="#22E5FF" android:pathData="M36,42h4v4h-4z M36,46h4v4h-4z M36,50h4v4h-4z M36,54h4v4h-4z M36,58h4v4h-4z M36,62h4v4h-4z" />
+    <!-- digit 2 -->
+    <path android:fillColor="#22E5FF" android:pathData="M44,42h8v4h-8z M48,46h4v4h-4z M44,50h8v4h-8z M44,54h4v4h-4z M44,58h4v4h-4z M44,62h8v4h-8z" />
+    <!-- colon -->
+    <path android:fillColor="#FF4FA8" android:pathData="M56,48h3v3h-3z M56,57h3v3h-3z" />
+    <!-- digit 3 -->
+    <path android:fillColor="#FFB020" android:pathData="M62,42h8v4h-8z M66,46h4v4h-4z M62,50h8v4h-8z M66,54h4v4h-4z M66,58h4v4h-4z M62,62h8v4h-8z" />
+    <!-- small bar -->
+    <path android:fillColor="#3DFF6E" android:pathData="M36,70h12v2h-12z" />
+    <path android:fillColor="#3A4152" android:pathData="M50,70h22v2h-22z" />
+</vector>
