@@ -92,7 +92,7 @@ fun ClockScreen() {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
                 Button(onClick = { scope.launch { results = WeatherRepo.search(query) } }, enabled = query.isNotBlank()) { Text("Hľadať") }
                 OutlinedButton(onClick = {
-                    locPermission.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
+                    locPermission.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION))
                 }) { Text("Moja poloha") }
             }
             results.forEach { p ->

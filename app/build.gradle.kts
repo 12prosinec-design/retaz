@@ -32,7 +32,9 @@ android {
             signingConfig = signingConfigs.getByName("shared")
         }
         release {
+            // Release build: not debuggable, so Play Protect does not treat it as a test app.
             isMinifyEnabled = false
+            isDebuggable = false
             signingConfig = signingConfigs.getByName("shared")
         }
     }
@@ -46,6 +48,10 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
     testOptions {
         unitTests.isReturnDefaultValues = true

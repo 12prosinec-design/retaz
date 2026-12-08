@@ -6,6 +6,7 @@ Android aplikácia na ovládanie svetelných reťazí a závesov **Hello Fairy**
 
 1. Otvor v telefóne stránku **Releases** tohto repozitára a stiahni najnovší súbor `RetazStudio-N.apk`.
 2. Otvor ho a povoľ inštaláciu z neznámych zdrojov.
+   Ak sa objaví okno **Play Protect** („Neznáma aplikácia“), klepni na **Ďalšie podrobnosti → Napriek tomu nainštalovať**.
 3. Pôvodnú aplikáciu Hello Fairy **zatvor** (reťaz sa vie spojiť len s jednou aplikáciou naraz).
 4. V aplikácii klepni hore na „Klepni a pripoj reťaz“ a vyber svoju reťaz.
 
@@ -28,7 +29,6 @@ Novšie verzie sa inštalujú priamo cez staršiu, nastavenia ostanú zachované
 - **Odpočty** do Vianoc, Silvestra a vlastného dátumu, **minútka**.
 - **Playlist** – obrázky, hodiny a efekty sa striedajú za sebou (aj náhodne).
 - **Vypnúť o…** (časovač v reťazi), **automatické zapínanie a vypínanie** podľa času.
-- **Upozornenia** – reťaz blikne pri správe (WhatsApp, Messenger, SMS…) alebo hovore.
 
 ### Čo beží samo a čo potrebuje telefón
 

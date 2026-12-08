@@ -35,7 +35,6 @@ import sk.retaz.studio.ble.FairyManager
 import sk.retaz.studio.core.Layout
 import sk.retaz.studio.data.ItemKind
 import sk.retaz.studio.data.Prefs
-import sk.retaz.studio.player.NotifyService
 import sk.retaz.studio.player.Player
 
 private fun hm(m: Int) = "%d:%02d".format(m / 60, m % 60)
@@ -48,9 +47,6 @@ fun MoreScreen() {
     val shuffle by Prefs.shuffle.collectAsState()
     val running by Player.playlistRunning.collectAsState()
     val schedule by Prefs.schedule.collectAsState()
-    val notifyOn by Prefs.notifyEnabled.collectAsState()
-    val notifyApps by Prefs.notifyApps.collectAsState()
-    val notifyColor by Prefs.notifyColor.collectAsState()
     val layoutOverride by Prefs.layoutOverride.collectAsState()
     val flipX by Prefs.flipX.collectAsState()
     val flipY by Prefs.flipY.collectAsState()
@@ -127,31 +123,6 @@ fun MoreScreen() {
                 }) { Text("Vypnúť o ${hm(schedule.offMinute)}") }
             }
             Hint("Po zapnutí sa zobrazí to, čo svietilo naposledy.")
-        }
-
-        // ---- notifications ------------------------------------------------------
-        SectionTitle("Upozornenia z telefónu")
-        val granted = NotificationManagerCompat.getEnabledListenerPackages(ctx).contains(ctx.packageName)
-        SwitchRow("Bliknúť pri správe alebo hovore", notifyOn, if (granted) null else "Najprv povoľ prístup k upozorneniam.") {
-            Prefs.setNotify(it)
-            if (it && !granted) {
-                val i = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
-                runCatching { ctx.startActivity(i) }
-            }
-        }
-        if (notifyOn) {
-            if (!granted) OutlinedButton(onClick = { runCatching { ctx.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) } }) { Text("Povoliť prístup k upozorneniam") }
-            Hint("Aplikácie (keď nevyberieš žiadnu, reaguje na všetky):")
-            FlowRowCompat {
-                NotifyService.COMMON_APPS.forEach { (pkg, name) ->
-                    Chip(name, pkg in notifyApps) {
-                        Prefs.setNotify(true, if (pkg in notifyApps) notifyApps - pkg else notifyApps + pkg)
-                    }
-                }
-            }
-            Hint("Farba bliknutia (hovor bliká vždy zelenou):")
-            FlowRowCompat { SWATCHES.take(16).forEach { (c, _) -> ColorDot(c, c == notifyColor, 28) { Prefs.setNotify(true, color = c) } } }
-            TextButton(onClick = { Player.flash(notifyColor) }) { Text("Vyskúšať") }
         }
 
         // ---- settings -----------------------------------------------------------
